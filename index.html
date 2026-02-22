@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Trimmer Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/wavesurfer.js@6.6.3/dist/wavesurfer.js"></script>
+    <script src="https://unpkg.com/wavesurfer.js@6.6.3/dist/plugin/wavesurfer.regions.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Audio Trimmer</h2>
+
+    <div id="drop-zone" class="upload-box">
+        <p id="status-text">Tap to Select Audio or Video File</p>
+        <input type="file" id="audio-input" accept="audio/*,video/*">
+    </div>
+
+    <div id="progress-container" style="display:none;">
+        <p>Uploading: <span id="progress-text">0%</span></p>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+    <div id="video-container" style="display:none; margin-bottom: 20px;">
+    <video id="main-video" width="100%" style="border-radius: 8px; background: #000;"></video>
+    </div>
+
+    <div id="waveform"></div>
+    
+    <div class="controls">
+    <button id="mute-btn" onclick="const muted = toggleMute(); this.innerText = muted ? 'Unmute Video' : 'Mute Video';">Mute Video</button>
+    <button id="play-btn" disabled>Play / Pause</button>
+    <button id="play-selection-btn" disabled>Play Selection</button> 
+    <button id="trim-btn" disabled>Trim & Prepare</button>
+    
+    <div id="time-display" style="margin-top: 15px; color: #00d1b2; font-weight: bold;">
+        Selection: <span id="start-time">0.00</span>s - <span id="end-time">0.00</span>s
+    </div>
+    
+    <br><br>
+    <a id="download-link" style="display:none; text-decoration: none;">
+        <button type="button" class="download-btn">Download Trimmed Audio</button>
+    </a>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
